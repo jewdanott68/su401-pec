@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบประเมินความเป็นผู้ประกอบการ</title>
+<meta name="claude:search" content="ใบประเมินความเป็นผู้ประกอบการของตนเอง 55 ข้อ สำหรับรายวิชา SU401 (PEC self assessment). กรอกคำตอบ 1 ถึง 5 แล้วดูคะแนน 10 ด้าน ค่าปรับแก้ วิธีคำนวณ และกราฟโปรไฟล์.">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: single column, three steps; sticky progress + scale while answering */
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16202b;--muted:#566270;--line:#d8dee5;--accent:#2a78d6;--on:#fff;--warn:#a5481b;--grid:#e3e8ed;--font:'Sarabun',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161b;--card:#1a1f26;--ink:#eef2f6;--muted:#a3afbc;--line:#313a45;--accent:#3987e5;--on:#fff;--warn:#f0a070;--grid:#2a323c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161b;--card:#1a1f26;--ink:#eef2f6;--muted:#a3afbc;--line:#313a45;--accent:#3987e5;--on:#fff;--warn:#f0a070;--grid:#2a323c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:1.55rem;line-height:1.35;margin:0 0 4px;text-wrap:balance}
+h2{font-size:1.2rem;margin:28px 0 10px}
+h3{font-size:1rem;margin:0}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}
+[hidden]{display:none!important}
+label.field{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.choice{display:flex;gap:10px;align-items:center;padding:8px 0}
+button{font:600 1rem var(--font);padding:11px 20px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible+span,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.err{color:var(--warn);font-weight:600;min-height:1.5em}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px;z-index:2}
+.row{display:grid;grid-template-columns:64px repeat(5,1fr);gap:6px;align-items:center}
+.scale{font-weight:700;text-align:center}
+.item{border:0;border-bottom:1px solid var(--line);margin:0;padding:7px 0;min-width:0}
+.item.missing{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;pointer-events:none;font-variant-numeric:tabular-nums}
+.opt input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.calc{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.formula{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.minus{color:var(--warn);font-weight:700}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font:.82rem var(--font)}
+ul{margin:4px 0 0;padding-left:20px}
+
+/* responsive: phone is the base, tablet from 600px, computer from 1000px */
+html{font-size:clamp(16px,15px + 0.25vw,18px)}
+body{font-size:1rem}
+button,.opt span,input[type=text],.choice{min-height:44px}
+.opt span{display:flex;align-items:center;justify-content:center}
+.row{grid-template-columns:3.4em repeat(5,minmax(0,1fr))}
+.choice input{width:20px;height:20px;flex:none}
+.bar p{font-size:.9rem}
+.status{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin:2px 0 4px}
+.status button{padding:6px 12px;min-height:36px;font-size:.9rem}
+@media (max-width:599px){
+  main{padding:14px 10px 40px}
+  h1{font-size:1.3rem}
+  h2{font-size:1.1rem;margin-top:22px}
+  .card{padding:12px 10px}
+  .row{grid-template-columns:3em repeat(5,minmax(0,1fr));gap:4px}
+  .bar{padding:6px 10px}
+  .bar p{font-size:.875rem;line-height:1.45}
+  th,td{padding:6px 3px;font-size:.9rem}
+  .actions button{flex:1 1 100%}
+}
+@media (min-width:600px){
+  main{padding:28px 24px 64px}
+  h1{font-size:1.75rem}
+  .card{padding:20px}
+  .row{gap:10px}
+}
+@media (min-width:1000px){
+  main:has(#s3:not([hidden])){max-width:1080px}
+  h1{font-size:2rem}
+  #steps{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+  #groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+  #sheet{max-width:720px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1><span style="display:inline-block">แบบประเมิน</span><span style="display:inline-block">ความเป็นผู้ประกอบการ</span><span style="display:inline-block">ของตนเอง</span></h1>
+<p class="muted">SU401 · 55 ข้อ · ฟังคำถามจากผู้สอนทีละข้อ แล้วเลือกคำตอบที่ตรงกับตนเองที่สุด</p>
+
+<section id="resume" class="card" hidden>
+  <h3>พบแบบประเมินที่ทำค้างไว้</h3>
+  <p id="resumeInfo"></p>
+  <p class="muted">ถ้าคำตอบนี้ไม่ใช่ของคุณ ให้กด "เริ่มใหม่"</p>
+  <div class="actions"><button type="button" id="keep">ทำต่อ</button><button type="button" class="ghost" id="fresh">เริ่มใหม่ (ล้างคำตอบเดิม)</button></div>
+</section>
+
+<section id="s1" class="card">
+  <h3>ข้อมูลผู้ตอบ</h3>
+  <p class="field" style="font-weight:600;margin-top:12px">กลุ่ม</p>
+  <label class="choice"><input type="radio" name="group" id="g2042" value="2042 ณัฐพงศ์ จิวมั่งมี"> 2042 ณัฐพงศ์ จิวมั่งมี</label>
+  <label class="choice"><input type="radio" name="group" id="g2045" value="2045 ปัญญนัท อ้นพงษ์"> 2045 ปัญญนัท อ้นพงษ์</label>
+  <label class="field" for="sid">รหัสนักศึกษา</label>
+  <input type="text" id="sid" inputmode="numeric" autocomplete="off">
+  <label class="field" for="sname">ชื่อ – นามสกุล</label>
+  <input type="text" id="sname" autocomplete="name">
+  <p class="muted">คำตอบเก็บไว้ในเครื่องของคุณเท่านั้น ไม่ได้ส่งให้ผู้สอน</p>
+  <p class="err" id="e1" role="alert"></p>
+  <div class="actions"><button type="button" id="next">ถัดไป: ใบประเมิน</button></div>
+</section>
+
+<section id="s2" hidden>
+  <div class="bar">
+    <p style="margin:0 0 4px">1 ไม่เคย · 2 นาน ๆ ครั้ง · 3 บางครั้ง · 4 เป็นปกติ · 5 ตลอดเวลา</p>
+    <div class="status"><span class="muted" id="progress" role="status"></span><button type="button" class="ghost" id="jump" hidden>ไปข้อที่ยังไม่ตอบ</button></div>
+    <div class="row scale"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  </div>
+  <div class="card" id="items"></div>
+  <p class="err" id="e2" role="alert"></p>
+  <div class="actions">
+    <button type="button" id="calc">คำนวณคะแนน</button>
+    <button type="button" class="ghost" id="back">กลับไปแก้ข้อมูล</button>
+  </div>
+</section>
+
+<section id="s3" hidden>
+  <div class="card"><h3 id="who"></h3><p class="muted" id="who2"></p></div>
+
+  <h2>คะแนนแต่ละหมวด</h2>
+  <div class="card scroll"><table>
+    <thead><tr><th>หมวด</th><th>คะแนนรวม</th><th>ค่าหักลบ</th><th>คะแนนจริง</th></tr></thead>
+    <tbody id="table"></tbody>
+  </table><p class="muted">คะแนนสูงคือจุดแข็งของคุณ</p></div>
+
+  <h2>โปรไฟล์คะแนน</h2>
+  <div class="card"><div id="chart"></div></div>
+
+  <h2>วิธีคำนวณ</h2>
+  <div class="card">
+    <p><strong>ขั้นที่ 1</strong> คะแนนรวมของแต่ละด้าน: บวกคำตอบ 4 ข้อ <span class="minus">ลบ 1 ข้อ</span> แล้วบวก 6 ตัวเลขในวงเล็บคือคำตอบของคุณ</p>
+    <div id="steps"></div>
+    <div class="calc"><p><strong>ขั้นที่ 2</strong> ค่าปรับแก้ใช้เพื่อพิจารณาว่าผู้ตอบพยายามที่จะสร้างภาพให้ตนเองหรือไม่ ถ้าค่าปรับแก้ตั้งแต่ 20 ขึ้นไป คะแนนรวมจะต้องถูกปรับแก้ เพื่อให้ประเมินผู้ตอบคำถามได้แม่นยำมากขึ้น</p><p class="formula" id="corr"></p>
+      <div class="scroll"><table><thead><tr><th>ค่าปรับแก้</th><th>ค่าหักลบ</th></tr></thead><tbody>
+      <tr><td>24–25</td><td>7</td></tr><tr><td>22–23</td><td>5</td></tr><tr><td>20–21</td><td>3</td></tr><tr><td>ไม่เกิน 19</td><td>0</td></tr></tbody></table></div></div>
+    <div class="calc"><p><strong>ขั้นที่ 3</strong> คะแนนจริง = คะแนนรวม − ค่าหักลบ</p></div>
+  </div>
+
+  <h2>ลักษณะความเป็นผู้ประกอบการของตนเอง</h2>
+  <div id="groups"></div>
+
+  <div class="actions">
+    <button type="button" id="pdf">บันทึกใบประเมินเป็น PDF</button>
+    <button type="button" class="ghost" id="copy">คัดลอกผลคะแนน</button>
+    <button type="button" class="ghost" id="edit">กลับไปแก้คำตอบ</button>
+    <button type="button" class="ghost" id="reset">ล้างข้อมูลทั้งหมด</button>
+  </div>
+  <p class="muted" id="copied" role="status"></p>
+  <img id="sheet" alt="ใบประเมินความเป็นผู้ประกอบการที่กรอกแล้ว" style="width:100%;border:1px solid var(--line)" hidden>
+  <textarea id="summary" rows="14" style="width:100%" hidden readonly aria-label="ผลคะแนน"></textarea>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Formulas and tables from the course slide deck, slides 58-73. Negative number = subtracted item.
+const D=[
+ {n:'การหาโอกาสและความคิดริเริ่ม',s:'หาโอกาส/คิดริเริ่ม',i:[1,12,23,-34,45],g:0,d:['เห็นถึงโอกาสและลงมือทำเมื่อมีโอกาสพิเศษหรือโอกาสใหม่ ๆ เข้ามา','ลงมือทำก่อนจะถูกสั่งหรือถูกบังคับโดยสถานการณ์']},
+ {n:'ความพยายาม',s:'ความพยายาม',i:[2,13,24,-35,46],g:0,d:['ปฏิบัติซ้ำ ๆ เพื่อให้ข้ามผ่านความท้าทายหรืออุปสรรคต่าง ๆ','ปรับไปใช้ทางเลือกอื่นเพื่อให้บรรลุเป้าหมาย']},
+ {n:'ความรับผิดชอบต่องาน',s:'รับผิดชอบ',i:[3,14,25,36,-47],g:0,d:['รับผิดชอบอย่างเต็มที่ต่อปัญหาต่าง ๆ ที่เกิดเพื่อที่จะทำให้งานสำเร็จ','เสียสละตนเองหรือใช้ความพยายามอย่างมากเพื่อที่จะทำให้งานเสร็จ','เข้าร่วมทำงานกับคนงานเพื่อที่จะให้งานเสร็จ']},
+ {n:'ความต้องการให้งานมีประสิทธิภาพและมีคุณภาพ',s:'ประสิทธิภาพ/คุณภาพ',i:[4,15,26,37,-48],g:0,d:['หาหนทางเพื่อที่จะทำสิ่งต่าง ๆ ให้ดีขึ้น เร็วขึ้น หรือถูกลง','ลงมือทำบางสิ่งบางอย่างเพื่อให้ได้ตามมาตรฐาน หรือดีกว่ามาตรฐาน หรือปรับปรุงประสิทธิภาพให้ดีขึ้น']},
+ {n:'การรับความเสี่ยง',s:'รับความเสี่ยง',i:[5,-16,27,38,49],g:0,d:['ชอบสถานการณ์ที่มีความท้าทายหรือความเสี่ยงบ้าง','คำนวณความเสี่ยงอย่างรอบคอบ','ลงมือทำบางอย่างเพื่อลดความเสี่ยงหรือควบคุมผลที่จะเกิดขึ้น']},
+ {n:'การตั้งเป้าหมาย',s:'ตั้งเป้าหมาย',i:[6,-17,28,39,50],g:1,d:['มีเป้าหมายและวิสัยทัศน์ในระยะยาวที่ชัดเจน','ตั้งวัตถุประสงค์การทำงานในระยะสั้นและปรับแก้อย่างต่อเนื่อง']},
+ {n:'การหาข้อมูล',s:'หาข้อมูล',i:[7,18,-29,40,51],g:1,d:['หาข้อมูลลูกค้า ผู้จัดส่งวัตถุดิบให้ และคู่แข่งขัน ด้วยตนเอง','ใช้ทั้งความสัมพันธ์ส่วนตัวและความสัมพันธ์เชิงธุรกิจเพื่อหาข้อมูลที่มีประโยชน์']},
+ {n:'การวางแผนและติดตามงานอย่างเป็นระบบ',s:'วางแผน/ติดตาม',i:[8,19,30,-41,52],g:1,d:['วางแผนโดยการแตกงานใหญ่ให้เป็นงานย่อย ๆ','เก็บบันทึกข้อมูลการเงินและใช้มันในการตัดสินใจในการทำธุรกิจ','ปรับปรุงหรือใช้วิธีการดำเนินงานเพื่อที่จะติดตามงานว่าทำได้สำเร็จหรือเป็นไปตามมาตรฐานหรือไม่']},
+ {n:'การโน้มน้าวและการสร้างเครือข่าย',s:'โน้มน้าว/เครือข่าย',i:[9,-20,31,42,53],g:2,d:['ไตร่ตรองใช้กลยุทธ์อย่างรอบคอบเพื่อโน้มน้าวจูงใจและชักจูงผู้อื่น','ใช้ทั้งความสัมพันธ์ส่วนตัวและความสัมพันธ์เชิงธุรกิจเป็นวิถีทางให้บรรลุวัตถุประสงค์ของตนเอง']},
+ {n:'ความเป็นอิสระและความมั่นใจในตนเอง',s:'อิสระ/มั่นใจ',i:[10,-21,32,43,54],g:2,d:['ค้นหาอิสรภาพจากกฎเกณฑ์ที่สำหรับควบคุมของผู้อื่น','ยึดติดกับการตัดสินใจของตนเองเมื่อเผชิญกับการคัดค้านหรือการไม่ประสบผลสำเร็จในตอนแรก','แสดงความมั่นใจในความสามารถที่จะทำงานที่ยากหรือท้าทายได้สำเร็จ']}
+];
+const GROUPS=['กลุ่มที่มุ่งหวังความสำเร็จ','กลุ่มนักวางแผน','กลุ่มผู้มีอำนาจ'];
+const CORR=[11,-22,-33,-44,55];
+const sum=(items,a)=>items.reduce((t,x)=>t+(x<0?-a[-x]:a[x]),0);
+function score(a){
+  const c=sum(CORR,a)+18;
+  const cut=c>=24?7:c>=22?5:c>=20?3:0;
+  return {c,cut,rows:D.map(d=>{const raw=sum(d.i,a)+6;return {raw,real:raw-cut}})};
+}
+
+const KEY='su401-pec';
+const $=id=>document.getElementById(id);
+let ans={};
+const items=$('items');
+for(let q=1;q<=55;q++){
+  const f=document.createElement('fieldset');f.className='item';f.id='item'+q;
+  f.setAttribute('aria-label','ข้อ '+q);
+  f.innerHTML='<div class="row"><strong>ข้อ '+q+'</strong>'+[1,2,3,4,5].map(v=>'<label class="opt"><input type="radio" name="q'+q+'" id="q'+q+'_'+v+'" value="'+v+'" aria-label="ข้อ '+q+' ตอบ '+v+'"><span>'+v+'</span></label>').join('')+'</div>';
+  items.appendChild(f);
+}
+const groupValue=()=>(document.querySelector('input[name=group]:checked')||{}).value||'';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({g:groupValue(),id:$('sid').value,name:$('sname').value,ans,owner}))}catch(e){}}
+const missing=()=>Array.from({length:55},(_,i)=>i+1).filter(q=>!ans[q]);
+function progress(){const n=missing().length;$('progress').textContent=n?'ตอบแล้ว '+(55-n)+' จาก 55 ข้อ · ยังขาด '+n+' ข้อ':'ตอบครบ 55 ข้อแล้ว';$('jump').hidden=!n}
+function goMissing(){const q=missing()[0];if(!q)return;$('item'+q).scrollIntoView({block:'center'});$('q'+q+'_1').focus({preventScroll:true})}
+function show(n){$('resume').hidden=true;[1,2,3].forEach(k=>$('s'+k).hidden=k!==n);window.scrollTo(0,0)}
+items.addEventListener('change',e=>{const q=+e.target.name.slice(1);ans[q]=+e.target.value;$('item'+q).classList.remove('missing');$('e2').textContent='';progress();save()});
+$('s1').addEventListener('input',save);
+let owner='';
+$('next').onclick=()=>{
+  const id=$('sid').value.trim();
+  if(!groupValue()||!id||!$('sname').value.trim()){$('e1').textContent='เลือกกลุ่ม และกรอกรหัสกับชื่อให้ครบก่อน';return}
+  if(!/^[0-9]+$/.test(id)){$('e1').textContent='รหัสนักศึกษาต้องเป็นตัวเลขอารบิก (0-9) เท่านั้น';$('sid').focus();return}
+  $('e1').textContent='';
+  if(owner&&owner!==id&&Object.keys(ans).length){ask('มีคำตอบ '+Object.keys(ans).length+' ข้อ ที่ทำไว้ภายใต้รหัส '+owner+' แต่ตอนนี้กรอกรหัส '+id,()=>enter(id));return}
+  enter(id);
+};
+function enter(id){owner=id;save();progress();show(2)}
+let onKeep=null;
+function ask(info,keep){onKeep=keep;$('resumeInfo').textContent=info;[1,2,3].forEach(k=>$('s'+k).hidden=true);$('resume').hidden=false;window.scrollTo(0,0)}
+function clearAll(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  ans={};owner='';lastRows=null;
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  $('sid').value='';$('sname').value='';$('e1').textContent='';$('e2').textContent='';$('copied').textContent='';$('summary').value='';$('sheet').removeAttribute('src');
+  for(let q=1;q<=55;q++)$('item'+q).classList.remove('missing');
+  progress();show(1);
+}
+$('keep').onclick=()=>onKeep&&onKeep();
+$('fresh').onclick=clearAll;
+$('jump').onclick=goMissing;
+$('back').onclick=()=>show(1);
+$('edit').onclick=()=>show(2);
+$('calc').onclick=()=>{
+  const miss=missing();
+  for(let q=1;q<=55;q++)$('item'+q).classList.toggle('missing',!ans[q]);
+  if(miss.length){$('e2').textContent='ยังไม่ได้ตอบ '+miss.length+' ข้อ: ข้อ '+miss.join(', ');goMissing();return}
+  $('e2').textContent='';render();show(3);
+};
+let armed=false;
+$('reset').onclick=()=>{
+  if(!armed){armed=true;$('reset').textContent='กดอีกครั้งเพื่อล้างทั้งหมด';return}
+  armed=false;$('reset').textContent='ล้างข้อมูลทั้งหมด';clearAll();
+};
+const BANDS=['0-4','5-9','10-14','15-19','20-25'];
+const band=v=>v>=20?4:v>=15?3:v>=10?2:v>=5?1:0;
+// Same layout as the profile on the answer sheet: five score ranges, a dot in the range, dots joined (slide 70).
+function chart(rows){
+  const box=$('chart').clientWidth||640,W=Math.max(280,Math.min(960,box)),L=W<360?124:W<600?140:190,R=30,H=W<600?36:40,T=26,col=(W-L-R)/5,x=b=>L+col*(b+.5),yy=i=>T+H*i+H/2;
+  let s='<svg viewBox="0 0 '+W+' '+(T+H*10)+'" role="img" aria-label="โปรไฟล์คะแนนจริง 10 ด้าน ตัวเลขอยู่ในตารางด้านบน">';
+  BANDS.forEach((t,b)=>{s+='<text x="'+x(b)+'" y="15" text-anchor="middle">'+t+'</text><line x1="'+(L+col*b)+'" x2="'+(L+col*b)+'" y1="'+T+'" y2="'+(T+H*10)+'" style="stroke:var(--grid)"/>'});
+  s+='<polyline fill="none" style="stroke:var(--accent);stroke-width:2" points="'+rows.map((r,i)=>x(band(r.real))+','+yy(i)).join(' ')+'"/>';
+  rows.forEach((r,i)=>{const y=yy(i);
+    s+='<text x="0" y="'+(y+4)+'">'+D[i].s+'</text>';
+    BANDS.forEach((t,b)=>{const on=b===band(r.real);s+='<circle cx="'+x(b)+'" cy="'+y+'" r="'+(on?7:4)+'" style="fill:var('+(on?'--accent':'--card')+');stroke:var('+(on?'--card':'--muted')+');stroke-width:'+(on?2:1.2)+'">'+(on?'<title>'+D[i].n+': '+r.real+'</title>':'')+'</circle>'});
+    s+='<text x="'+W+'" y="'+(y+4)+'" text-anchor="end" style="font-weight:700">'+r.real+'</text>'});
+  $('chart').innerHTML=s+'</svg>';
+}
+function terms(list){return list.map((x,i)=>{const q=Math.abs(x),t='ข้อ'+q+' ('+ans[q]+')';return x<0?'<span class="minus">− '+t+'</span>':(i?'+ ':'')+t}).join(' ')}
+function render(){
+  const r=score(ans);
+  $('who').textContent=$('sname').value.trim()+' · '+$('sid').value.trim();
+  $('who2').textContent='กลุ่ม '+groupValue()+' · ค่าปรับแก้ '+r.c+' · หักด้านละ '+r.cut;
+  $('table').innerHTML=D.map((d,i)=>'<tr><td>'+d.n+'</td><td>'+r.rows[i].raw+'</td><td>'+r.cut+'</td><td><strong>'+r.rows[i].real+'</strong></td></tr>').join('')+'<tr><td>ค่าปรับแก้</td><td>'+r.c+'</td><td></td><td></td></tr>';
+  $('steps').innerHTML=D.map((d,i)=>'<div class="calc"><h3>'+(i+1)+'. '+d.n+'</h3><p class="formula">'+terms(d.i)+' + 6 = <strong>'+r.rows[i].raw+'</strong></p><p class="formula">คะแนนจริง = '+r.rows[i].raw+' − '+r.cut+' = <strong>'+r.rows[i].real+'</strong></p></div>').join('');
+  $('corr').innerHTML=terms(CORR)+' + 18 = <strong>'+r.c+'</strong> จึงหักด้านละ <strong>'+r.cut+'</strong>';
+  $('groups').innerHTML=GROUPS.map((g,k)=>'<div class="card"><h3>'+g+'</h3>'+[0,1,4,3,2,5,6,7,8,9].map(i=>[D[i],i]).map(([d,i])=>d.g===k?'<p style="margin-top:10px"><strong>'+d.n+': '+r.rows[i].real+' คะแนน</strong></p><ul>'+d.d.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'').join('')+'</div>').join('');
+  $('summary').value=['กลุ่ม '+groupValue(),'รหัส '+$('sid').value.trim(),'ชื่อ '+$('sname').value.trim(),'ค่าปรับแก้ '+r.c+' (หัก '+r.cut+')'].concat(D.map((d,i)=>d.n+': '+r.rows[i].real)).join('\n');
+  $('summary').hidden=true;$('copied').textContent='';$('sheet').hidden=true;
+  $('s3').hidden=false;chart(r.rows);
+  lastRows=r.rows;
+}
+// Answer sheet laid out like the paper form (coordinates = the A4 form at 100 dpi, 827 x 1170).
+async function drawSheet(){
+  const font=px=>px+'px Sarabun, sans-serif',bold=px=>'700 '+px+'px Sarabun, sans-serif';
+  try{await Promise.all([document.fonts.load(font(14),'กขค'),document.fonts.load(bold(18),'กขค')])}catch(e){}
+  const c=document.createElement('canvas');c.width=1654;c.height=2340;
+  const g=c.getContext('2d');g.scale(2,2);g.fillStyle='#fff';g.fillRect(0,0,827,1170);
+  g.fillStyle=g.strokeStyle='#000';g.lineWidth=.8;g.textBaseline='middle';
+  const text=(s,x,y,align,f,max)=>{g.textAlign=align||'left';g.font=f||font(14);g.fillText(s,x,y,max)};
+  const line=(a,b,c2,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c2,d);g.stroke()};
+  const r=score(ans);
+  text('แบบสอบถามประเมินความเป็นผู้ประกอบการของตนเอง',413,116,'center',bold(18));
+  text('ชื่อ – นามสกุล',116,172);text('รหัส',558,172);
+  g.setLineDash([1,3]);line(194,180,553,180);line(588,180,712,180);g.setLineDash([]);
+  text($('sname').value.trim(),200,171,'left',font(15),348);text($('sid').value.trim(),592,171,'left',font(15),118);
+  text('ในประเมิน',100,227,'left',bold(18));
+  const top=245,h=26.6;
+  [100,235,369,503,638].forEach((x,k)=>{
+    for(let i=0;i<=12;i++)line(x,top+h*i,x+90,top+h*i);
+    [0,45,90].forEach(o=>line(x+o,top,x+o,top+h*12));
+    text('ข้อ',x+22,top+h/2,'center');text('ตอบ',x+67,top+h/2,'center');
+    for(let i=0;i<11;i++){const q=k*11+i+1,y=top+h*(i+1)+h/2;text(String(q),x+22,y,'center');text(String(ans[q]||''),x+67,y,'center',bold(15))}
+  });
+  text('ผลการประเมินความเป็นผู้ประกอบการของตนเอง',100,605,'left',bold(17));
+  const X=[100,369,426,482,539,576,614,651,689,727],head=624,first=676;
+  const ys=[head];for(let i=0;i<=11;i++)ys.push(first+h*i);
+  // The dot area has no inner lines on the paper form: only the header cells and the outer border.
+  ys.forEach((y,i)=>line(100,y,i<2||i===ys.length-1?727:539,y));
+  X.forEach((x,i)=>line(x,head,x,i>4&&i<9?first:first+h*11));
+  [['คะแนน','รวม'],['ค่าหัก','ลบ'],['คะแนน','จริง']].forEach((t,i)=>{const x=(X[i+1]+X[i+2])/2;text(t[0],x,head+14,'center');text(t[1],x,head+38,'center')});
+  ['0-4','5-9','10-14','15-19','20-25'].forEach((t,i)=>{g.save();g.translate((X[i+4]+X[i+5])/2,(head+first)/2);g.rotate(-Math.PI/2);text(t,0,0,'center',font(12));g.restore()});
+  const dots=r.rows.map((row,i)=>{
+    const y=first+h*i+h/2,real=row.real,at=band(real);
+    text(D[i].n,108,y,'left',font(13.5),255);
+    text(String(row.raw),397,y,'center');text(String(r.cut),454,y,'center');text(String(real),510,y,'center',bold(15));
+    for(let b=0;b<5;b++){g.beginPath();g.arc((X[b+4]+X[b+5])/2,y,4.2,0,7);g.stroke()}
+    return [(X[at+4]+X[at+5])/2,y];
+  });
+  dots.forEach(d=>{g.beginPath();g.arc(d[0],d[1],5,0,7);g.fill()});
+  text('ค่าปรับแก้',361,first+h*10+h/2,'right');text(String(r.c),397,first+h*10+h/2,'center',bold(15));
+  return c;
+}
+const useDownloads=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+$('pdf').onclick=async()=>{
+  const btn=$('pdf'),say=m=>$('copied').textContent=m;
+  btn.disabled=true;say('กำลังสร้างใบประเมิน…');
+  try{
+    const url=(await drawSheet()).toDataURL('image/jpeg',.92);
+    // The picture stays on the page, so there is something to keep when saving is not available.
+    $('sheet').src=url;$('sheet').hidden=false;
+    if(!window.jspdf){say('สร้าง PDF ไม่ได้ ให้บันทึกภาพใบประเมินด้านล่างแทน');return}
+    const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+    doc.addImage(url,'JPEG',0,0,595.28,841.89);
+    const filename='SU401_'+groupValue().split(' ')[0]+'_w4_'+($('sid').value.trim().replace(/[^0-9A-Za-z-]/g,'')||'noID')+'.pdf';
+    const dl=await Promise.race([useDownloads,new Promise(done=>setTimeout(()=>done(null),4000))]);
+    if(dl){await dl.save({filename,data:doc.output('blob')});say('บันทึกแล้ว: '+filename)}
+    else if(!window.claude){doc.save(filename);say('ดาวน์โหลดแล้ว: '+filename)}
+    else say('หน้านี้บันทึกไฟล์ให้ไม่ได้ ให้กดค้างหรือคลิกขวาที่ภาพใบประเมินด้านล่าง แล้วเลือกบันทึกภาพ');
+  }catch(e){say(e&&e.code==='declined'?'ยกเลิกการบันทึกแล้ว':'บันทึก PDF ไม่สำเร็จ ให้บันทึกภาพใบประเมินด้านล่างแทน')}
+  finally{btn.disabled=false}
+};
+let lastRows=null;
+window.addEventListener('resize',()=>{if(lastRows&&!$('s3').hidden)chart(lastRows)});
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('summary').value);$('copied').textContent='คัดลอกแล้ว'}
+  catch(e){$('summary').hidden=false;$('summary').select();$('copied').textContent='คัดลอกอัตโนมัติไม่ได้ ให้คัดลอกจากกล่องข้อความนี้'}
+};
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s&&(s.id||s.name||Object.keys(s.ans||{}).length)){
+    const n=Object.keys(s.ans||{}).length;
+    ask((s.id?'รหัส '+s.id+' · ':'')+'ตอบแล้ว '+n+' จาก 55 ข้อ',()=>{
+      ans=s.ans||{};owner=s.owner||(n?String(s.id||'').trim():'');$('sid').value=s.id||'';$('sname').value=s.name||'';
+      document.querySelectorAll('input[name=group]').forEach(r=>r.checked=r.value===s.g);
+      for(const q in ans){const el=$('q'+q+'_'+ans[q]);if(el)el.checked=true}
+      progress();show(1);
+    });
+  }
+}catch(e){}
+progress();
+</script>
+</body>
+</html>
